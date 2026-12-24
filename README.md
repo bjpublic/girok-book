@@ -4,6 +4,12 @@
 
 책의 각 장 끝에서 안내하는 독자용 워크시트와 본문 이미지, 기록 예시를 모아 둔 곳입니다.
 
+## 웹에서 바로 쓰기
+
+**[나에게 맞는 기록을 찾는 웹 워크북 열기](https://bjpublic.github.io/girok-book/web/)**
+
+설치 없이 브라우저에서 1~6장 워크시트를 채워 쓰고, 인쇄하거나 파일로 저장할 수 있습니다.
+
 ## 워크시트 내려받기
 
 [girok_worksheets.pdf](https://github.com/bjpublic/girok-book/raw/main/girok_worksheets.pdf) — A4 6쪽, 장마다 1쪽
