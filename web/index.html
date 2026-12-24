@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>웹 워크북 | 일단 하자! 기록</title>
+<meta name="description" content="『일단 하자! 기록』(정소명 지음, 비제이퍼블릭)의 온라인 워크시트. 1~6장 워크시트를 브라우저에서 바로 채워 쓰고 인쇄하거나 파일로 저장할 수 있습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--iron:#1f5a50;--iron2:#174840;--bone:#ffffff;--ink:#17191b;--blue:#1f6f61;--tint:#e8f3f0;--line:#a9b4c0;--red:#a52a1c;--ok:#1d6b45}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.in{max-width:1080px;margin:0 auto;padding-inline:20px}
+h1,h2,h3,p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--ink);border-radius:4px;background:#fff;font-weight:600;cursor:pointer}
+button:hover{background:var(--tint)}
+button.main{background:var(--blue);border-color:var(--blue);color:#fff}
+button.main:hover{background:#174f45}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e0912b;outline-offset:2px}
+a{color:var(--blue)}
+[hidden]{display:none!important}
+header{background:var(--iron);color:var(--bone)}
+header .in{padding-block:44px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.15;font-weight:800;letter-spacing:-.02em}
+header .book{font-weight:600;margin-bottom:10px}
+header .lead{margin-top:16px;max-width:36em;color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+header button{background:transparent;color:#fff;border-color:var(--bone)}
+header button:hover{background:var(--iron2)}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--iron)}
+nav .in{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+nav a{padding:10px 8px;text-align:center;text-decoration:none;color:var(--ink);font-weight:700;line-height:1.35;border-bottom:5px solid transparent}
+nav a span{display:block;font-size:14px;font-weight:500}
+nav a[aria-current]{border-color:var(--blue);color:var(--blue)}
+.wk{padding-block:36px 8px}
+.wk h2{font-size:clamp(25px,3.4vw,34px);line-height:1.3;letter-spacing:-.02em}
+.wk .todo{margin:14px 0 0;padding:0;list-style:none}
+.wk .todo li{display:flex;gap:10px;padding:4px 0}
+.wk .todo b{flex:none;width:4.6em;color:var(--red)}
+.wk .todo .y b{color:var(--ok)}
+.tool{border-top:2px solid var(--iron);margin-top:40px;padding-top:20px}
+.tool h3{font-size:22px;line-height:1.4}
+.ref{font-weight:600;color:var(--blue);margin-top:2px}
+.why{margin-top:8px;max-width:46em}
+details.ex{margin-top:12px;border:1px solid var(--line);border-radius:4px}
+details.ex summary{padding:10px 14px;cursor:pointer;font-weight:600}
+details.ex dl{margin:0;padding:4px 14px 14px}
+dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 14px}
+dt{font-weight:700}dd{margin:0}
+.rec{border:1px solid var(--line);border-radius:4px;margin-top:14px}
+.rec>summary{display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;background:var(--tint);font-weight:700;list-style:none}
+.rec>summary::-webkit-details-marker{display:none}
+.rec>summary::before{content:"+";font-size:20px;line-height:1;width:14px}
+.rec[open]>summary::before{content:"−"}
+.rec>summary .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.body{padding:6px 14px 14px}
+.f{display:grid;grid-template-columns:13em minmax(0,1fr);gap:4px 16px;padding:10px 0;border-bottom:1px solid #d5dbe2}
+.f label.l,.f .l{font-weight:700;padding-top:8px}
+.f small{display:block;font-size:14px;font-weight:500;line-height:1.5}
+.f input[type=text],.f input[type=date],.f textarea,.f select{width:100%;padding:9px 11px;border:1px solid #76828e;border-radius:3px;background:#fff;min-height:44px}
+.f input[type=date]{max-width:190px}
+.f textarea{resize:vertical;field-sizing:content;line-height:1.6;display:block}
+.ck{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #d5dbe2;cursor:pointer}
+input[type=checkbox],input[type=radio]{width:21px;height:21px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.add{margin-top:14px}
+.msg{margin-top:14px;padding:12px 14px;background:var(--tint);border-radius:4px}
+.msg b{color:var(--blue)}
+.note{margin-top:14px;font-weight:600}
+fieldset{border:0;margin:0;padding:18px 0;border-bottom:1px solid var(--line)}
+legend{font-weight:700;padding:0;float:left;width:100%;margin-bottom:6px}
+fieldset label{clear:both;display:flex;gap:10px;padding:8px 10px;border-radius:3px;cursor:pointer}
+fieldset label:hover,fieldset label:has(:checked){background:var(--tint)}
+.area{font-size:18px;margin:26px 0 0;color:var(--blue);font-weight:700}
+#qres{margin-top:24px;border:2px solid var(--iron);border-radius:4px;padding:20px}
+#qres h4{margin:0 0 10px;font-size:20px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:10px;align-items:center;padding:4px 0}
+.bar i{display:block;height:16px;background:var(--blue);min-width:0}
+.bar span:last-child{text-align:right;font-weight:700}
+#qres p{margin-top:12px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin-top:16px}
+.two h5{margin:0 0 6px;font-size:16px}
+ul.h{margin:8px 0 0;padding-left:20px}
+footer{background:var(--iron);color:#fff;margin-top:64px;padding-block:32px}
+footer a{color:#fff}
+footer p+p{margin-top:8px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:4px;width:max-content;max-width:calc(100% - 32px)}
+#toast button{color:var(--ink);min-height:36px;padding:4px 12px}
+dialog{border:2px solid var(--iron);border-radius:4px;padding:24px;max-width:440px;width:calc(100% - 32px)}
+dialog::backdrop{background:#0009}
+#warn{background:#fbe6e2;color:#7c1a0e;padding:12px 0;font-weight:600}
+#print{display:none}
+@media(max-width:720px){
+ header .in{grid-template-columns:minmax(0,1fr) 96px;gap:18px;padding-block:28px;align-items:start}
+ header .lead,header .tools{grid-column:1/-1}
+ header .txt{display:contents}
+ header .top{grid-column:1;grid-row:1}
+  header .lead,header .tools{margin-top:0}
+ .f{grid-template-columns:minmax(0,1fr)}.f .l,.f label.l{padding-top:0}
+ .two{grid-template-columns:minmax(0,1fr)}
+ dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:8px}
+ nav .in{padding-inline:6px}
+}
+@media print{
+ @page{size:A4;margin:18mm 16mm}
+ body{font-size:10.5pt;line-height:1.55}
+ body>*:not(#print){display:none!important}
+ #print{display:block}
+ #print h1{font-size:20pt}#print h2{font-size:14pt;margin-top:20pt;border-bottom:1.5pt solid #000;break-after:avoid}
+ #print h3{font-size:12pt;margin-top:14pt;break-after:avoid}#print h4{font-size:10.5pt;margin:10pt 0 2pt;break-after:avoid}
+ #print table{width:100%;border-collapse:collapse}#print tr{break-inside:avoid}
+ #print th,#print td{border:.6pt solid #555;padding:5pt 7pt;text-align:left;vertical-align:top;white-space:pre-wrap}
+ #print th{width:32%;font-weight:700}
+}
+header{background:radial-gradient(circle,#6fa79b 1.3px,transparent 1.6px) 0 0/26px 26px var(--iron)}
+header .lead,header .book{background:var(--iron);width:fit-content}
+header h1{background:var(--iron);width:fit-content;padding-right:12px}
+header .lead+.lead{margin-top:8px}
+header button{background:var(--iron)}
+nav a b{color:inherit}
+.wk .ref{margin-top:4px}
+.sheet,.rec,.wk .why{max-width:820px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hq{margin-top:40px;padding-top:18px;border-top:2px solid var(--iron)}
+.hq h3{display:flex;gap:10px;font-size:21px;line-height:1.4}
+.hq h3 i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-style:normal;font-size:16px;line-height:28px;text-align:center}
+.hq p{margin-top:6px}
+.part{margin-top:34px;padding:8px 14px;background:var(--tint);border-left:5px solid var(--blue);font-size:19px}
+.part b{color:var(--blue);margin-right:6px}
+.lab{display:block;font-weight:700;margin-top:20px}
+.lab small{display:block;font-size:15px;font-weight:500}
+.lab em{font-style:normal;font-size:14px;color:var(--blue);margin-left:6px}
+.fl input,.fl textarea,.etc input[type=text]{width:100%;margin-top:8px;padding:9px 11px;border:1px solid #76828e;border-radius:3px;background:#fff;min-height:44px}
+.fl input[type=date]{max-width:190px}
+.fl textarea{display:block;resize:vertical;field-sizing:content;line-height:1.7;min-height:92px}
+.cs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 8px;padding:12px 0 0;border:0}
+.cs.long{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cs:has(label:nth-of-type(5) b){grid-template-columns:minmax(0,1fr)}
+.cs legend:not(.sr){margin:8px 0 6px;grid-column:1/-1}
+.etc{grid-column:1/-1;display:flex;gap:8px;align-items:center}
+.etc label{flex:none}.etc input[type=text]{margin:0;flex:1}
+.box{margin-top:32px;padding:18px 20px;background:var(--tint);border:1px solid var(--blue);border-radius:6px}
+.box h4{margin:0 0 8px;font-size:18px;color:var(--blue)}
+.box p+div,.box div+p{margin-top:12px}
+.sen{line-height:3.1;font-size:17px;font-weight:600}
+.sen textarea{vertical-align:middle;width:16em;max-width:100%;padding:8px 10px;border:0;border-bottom:2px solid var(--blue);background:#fff;min-height:44px;resize:none;field-sizing:content;line-height:1.6;font-weight:500}
+@supports(field-sizing:content){.sen textarea{width:auto;min-width:min(13em,100%)}}
+.eg{margin-top:6px}
+.its div{display:flex;gap:10px;align-items:center;margin-top:8px}
+.its input[type=text]{flex:1;min-height:44px;padding:8px 14px;border:1px solid #76828e;border-radius:3px;background:#fff}
+.its div:has(:checked) input[type=text]{border:3px solid var(--blue);border-radius:24px;font-weight:700}
+.its label{display:flex;gap:6px;align-items:center;min-height:44px;cursor:pointer}
+.sym{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin-top:16px}
+.sym label,.sym div{display:flex;gap:12px;align-items:center}
+.sym input{min-height:48px;border:1px solid #76828e;border-radius:3px;padding:6px 10px;flex:1}
+.sym label input,.sym div input:first-child{flex:none;width:64px;text-align:center;font-size:22px;font-weight:700}
+.hint{margin-top:14px;font-size:15px}
+.keys,.dt{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.keys button{min-width:44px;padding:4px;font-size:20px}
+.dt{margin-top:16px}.dt+.hint{margin-top:8px}
+[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}[aria-pressed=true]:hover{background:#174f45}
+.pad{display:block;width:100%;height:auto;aspect-ratio:1;margin-top:10px;border:1px solid var(--blue);background:#fff}
+.pad.on{touch-action:none;cursor:crosshair;outline:2px solid var(--blue)}
+.pad .dots{stroke:#8fb8ae;stroke-width:5;stroke-linecap:round;fill:none}
+.pad polyline,.pad rect{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pad text{font-size:34px;font-weight:600;fill:var(--ink);dominant-baseline:middle;user-select:none}
+.go{margin-top:16px}.end{margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
+.next{margin-top:28px;font-weight:700}
+.none{margin-top:14px}
+.way{grid-template-columns:9em minmax(0,1fr);margin:14px 0 0;align-items:start}
+.way dt{padding-top:9px}.way dd{display:flex;flex-wrap:wrap;gap:8px}
+.way button{font-weight:500;text-align:left}
+.rec>summary .dd{flex:none}
+.body .hq:nth-child(2){margin-top:22px}
+#txt label{font-weight:700}#txt input{width:100%;margin-top:8px;min-height:44px;padding:8px 11px;border:1px solid #76828e;border-radius:3px}
+@media(max-width:720px){header .in{padding-block:28px}header .lead{margin-top:14px}header .tools{margin-top:18px}.cs{grid-template-columns:repeat(2,minmax(0,1fr))}.cs.long{grid-template-columns:minmax(0,1fr)}nav .in{grid-template-columns:repeat(3,minmax(0,1fr))}nav a{padding:6px 4px;border-bottom-width:4px;font-size:15px}nav a span{display:none}.way{grid-template-columns:minmax(0,1fr)}.sym{gap:10px 12px}.sym>div{grid-column:1/-1}.its label span{font-size:14px}.pad text{font-size:44px}.rec>summary{flex-wrap:wrap;gap:2px 10px}.rec>summary .t{flex-basis:100%;padding-left:24px}html{scroll-padding-top:96px}}
+@media(max-width:400px){.pad text{font-size:48px}}
+@media print{#print .pad{width:150mm;margin-top:6pt;break-inside:avoid;border:.6pt solid #555}#print .pad .dots{-webkit-print-color-adjust:exact;print-color-adjust:exact}#print .pad text{font-size:34px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <p class="book">『일단 하자! 기록』 온라인 워크시트</p>
+ <h1>나에게 맞는 기록을 찾는<br>웹 워크북</h1>
+ <p class="lead">책의 각 장 끝에 있는 워크시트를 브라우저에서 바로 채워 쓸 수 있습니다. 4장에서 정한 기록 항목은 5장 하루 기록에 함께 나타납니다.</p>
+ <p class="lead">쓴 내용은 지금 쓰는 브라우저에만 자동 저장되고, 외부로 전송되지 않습니다. 방문 기록과 사이트 데이터를 지우면 함께 사라지니 가끔 파일로 저장해 두세요. 여러 사람이 쓰는 컴퓨터라면 다 쓴 뒤 ‘모두 지우기’를 눌러 주세요.</p>
+ <div class="tools">
+  <button type="button" id="b-print">인쇄 / PDF 저장</button>
+  <button type="button" id="b-copy">전체 복사</button>
+  <button type="button" id="b-save">파일로 저장</button>
+  <button type="button" id="b-load">저장한 파일 열기</button>
+  <button type="button" id="b-clear">모두 지우기</button>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+ </div>
+</div></header>
+<div id="warn" hidden><div class="in">이 브라우저에서는 자동 저장이 되지 않습니다. 창을 닫기 전에 ‘파일로 저장’이나 ‘전체 복사’를 눌러 주세요.</div></div>
+<nav aria-label="장 선택"><div class="in" id="nav"></div></nav>
+<main class="in" id="main"></main>
+<footer><div class="in">
+ <p><b>일단 하자! 기록</b> · 정소명 지음 · 비제이퍼블릭</p>
+ <p>저자가 실제로 쓴 <a href="https://github.com/bjpublic/girok-book/tree/main/examples">기록 예시</a>와 <a href="https://github.com/bjpublic/girok-book/tree/main/images">본문 이미지</a>, 인쇄용 워크시트는 <a href="https://github.com/bjpublic/girok-book">깃허브 저장소</a>에 있습니다.</p>
+ <p>ⓒ 비제이퍼블릭. 개인적인 용도로 자유롭게 사용할 수 있습니다.</p>
+ <p>문의: bjpublic@bjpublic.co.kr</p>
+</div></footer>
+<div id="toast" role="status" hidden><span></span><button type="button" hidden>되돌리기</button></div>
+<dialog id="dlg"><p id="dlg-t"></p><div class="act"><button type="button" class="main" id="dlg-y">확인</button><button type="button" id="dlg-n">취소</button></div></dialog>
+<dialog id="txt"><form method="dialog"><label for="txt-i">페이지에 넣을 글자</label><input type="text" id="txt-i" maxlength="40" autocomplete="off"><div class="act"><button class="main" value="y">넣기</button><button value="n" formnovalidate>취소</button></div></form></dialog>
+<div id="print"></div>
+<script>
+{
+'use strict';
+/* ---------- 책 내용 ----------
+   h 문항 제목 [번호, 제목, 설명] / g 묶음 제목 / c 고르기 [키, 이름, 선택지, 직접 쓰는 칸 이름]
+   t 한 줄, a 여러 줄 [키, 이름, 설명] / s 문장 채우기 [이름, 조각들(글자 또는 [키, 뜻]), 설명] / 나머지는 특별한 칸 */
+const CH={
+1:{n:'습관 점검',h:'나의 기록 습관 점검하기',r:'27~29쪽',w:'어떤 내용을 어떤 형태로 남겨 왔는지 돌아보고, 기록이 편했던 때와 부담스러웠던 때를 살펴보세요. 잘했는지 평가하기보다 나에게 맞는 기록의 조건을 알아보는 시간입니다. 처음 시작한다면 평소의 메모나 사진을 떠올리거나, 남겨보고 싶은 것을 적어도 좋습니다.',f:[
+ ['h',1,'나는 어떤 기록을 남기고 있나요?','현재 남기거나 이전에 남겼던 것에 표시해보세요.'],
+ ['c','a','남기고 있는 기록',['일정·할 일','감정·생각','건강·습관','공부·독서','아이디어·정보','취미·활동','지출·소비'],'그 밖에'],
+ ['a','b','자주 남기는 것, 혹은 가장 기억에 남는 기록이 있나요?',''],
+ ['h',2,'나는 언제 기록을 멈추거나 부담을 느끼나요?','경험과 닮은 항목에 표시해보세요. 처음 시작한다면 이 문항은 건너뛰어도 됩니다.'],
+ ['c','d','부담을 느끼는 때',['하루라도 빠지면 실패한 것 같다','밀린 기록을 모두 채워야 할 것 같다','기록할 항목이 너무 많다','잘 쓰거나 보기 좋게 꾸며야 할 것 같다','다른 사람의 기록과 비교하게 된다','무엇을 위해 쓰는지 잊을 때가 있다','지금의 생활과 기록 방법이 잘 맞지 않는다','특별한 일이 없으면 쓸 내용이 없다고 느낀다'],'그 밖에'],
+ ['a','e','표시한 것 중 실제로 기록을 멈추게 했던 것이 있다면, 어떤 상황이었나요?',''],
+ ['h',3,'나는 어떤 조건에서 기록하기 편했나요?','시간, 장소, 기록의 길이, 주제, 도구 등 떠오르는 대로 적어보세요. 아직 모르겠다면 비워두어도 좋습니다.'],
+ ['a','g','기록하기 편했던 조건',''],
+ ['s','나에게 맞는 기록의 단서',['나는',['p','편한 때'],'할 때 기록하기 편하고,',['q','부담스러운 때'],'할 때 부담을 느낀다.'],'']]},
+2:{n:'기록 구상',h:'지금 나에게 필요한 기록 구상하기',r:'64~66쪽',w:'요즘 자주 마주하거나 마음이 가는 일에서 기록할 주제를 찾아보세요. 그 주제를 남기고 싶은 이유와 편한 방법도 함께 골라봅니다. 이유가 아직 분명하지 않아도 괜찮고, 오늘 정한 것은 나중에 바꿔도 됩니다.',f:[
+ ['h',1,'요즘 내 일상 주제 찾기','요즘 내 시간이나 마음을 많이 차지하는 것은 무엇인가요? 해당하는 것에 표시해보세요. 여러 개를 골라도 좋습니다.'],
+ ['c','a','일상 주제',['일·공부','가족·돌봄','건강·운동','관계','일상·생활 관리','취미·관심사','휴식','앞으로의 계획'],'그 밖에'],
+ ['a','b','표시한 것 중 요즘 가장 자주 마주하거나 생각하는 주제는 무엇인가요?',''],
+ ['h',2,'그 주제를 기록하고 싶은 이유 살펴보기','1번에 적은 일상을 기록한다면, 나에게 어떤 점이 좋을 것 같나요? 지금 마음에 가까운 이유에 표시해보세요. 여러 개를 골라도 좋습니다.'],
+ ['c','d','기록하고 싶은 이유',['나중에 다시 기억하고 싶다','내 마음을 정리해보고 싶다','변화를 살펴보고 싶다','일상을 좀 더 자세히 보고 싶다','필요한 정보를 잊지 않고 싶다','기록하는 과정이 재미있을 것 같다','아직 잘 모르겠지만 남겨보고 싶다'],'다른 이유'],
+ ['a','e','표시한 이유는 1번에서 고른 주제와 어떻게 연결되나요?','예를 들어 “운동 후 몸의 변화를 알고 싶다”, “가족과 보낸 평범한 하루를 기억하고 싶다”, “좋아하는 취미를 기록하면 재미있을 것 같다”처럼 적어보세요.'],
+ ['h',3,'부담 없는 시작 방식 고르기','지금의 나에게 편한 방식은 무엇인가요?'],
+ ['c','g','편한 방식',['키워드','짧은 문장','자유로운 글','목록·체크표','그림','사진·영상'],'그 밖에'],
+ ['s','지금의 기록 구상',['나는',['p','기록할 주제'],'을/를',['q','기록 방식'],'방식으로 남겨보고 싶다. 그 이유는',['o','이유'],'때문이다.'],'']]},
+3:{n:'기록 페이지',h:'나에게 필요한 기록 페이지 만들기',r:'115~117쪽',w:'불렛저널에는 정해진 형식이 없습니다. 나에게 익숙한 기호를 사용하고, 생활에 필요한 페이지를 골라 구성해보세요. 처음부터 완벽하게 만들 필요는 없습니다. 기록하면서 조금씩 바꿔나가면 됩니다.',f:[
+ ['h',1,'나만의 불렛저널 기호 정하기','불렛저널에서는 기호를 사용해 기록의 종류와 상태를 한눈에 구분합니다. 아래 예시를 참고해 내가 사용하고 싶은 기호를 정해보세요.'],
+ ['sym'],
+ ['h',2,'나에게 필요한 불렛저널 페이지 구성하기','어떤 기록으로 불렛저널을 채워보고 싶나요? 각 페이지의 역할을 살펴보고 만들고 싶은 페이지에 표시해보세요.'],
+ ['c','a','만들고 싶은 페이지',['인덱스(Index): 기록한 내용을 쉽게 찾을 수 있는 나만의 목차','퓨처 로그(Future Log): 앞으로 있을 일정과 계획','먼슬리 로그(Monthly Log): 이번 달의 일정과 할 일','데일리 로그(Daily Log): 하루의 할 일, 생각, 기억하고 싶은 순간','추가 컬렉션(Collection): 관심 있는 주제를 모아두는 기록'],''],
+ ['c','b','추가로 만들고 싶은 컬렉션이 있나요?',['읽은 책','감정과 생각','건강·운동','취미·관심사','습관','아이디어'],'그 밖에',1],
+ ['t','d','내가 만들고 싶은 컬렉션 제목',''],
+ ['h',3,'내 기록 페이지 미리 그려보기','앞에서 선택한 페이지 중 하나를 골라 자유롭게 구성해보세요. 제목을 적고 필요한 기록 항목과 기호를 배치해보세요. 선이나 표를 그려도 좋고, 간단한 글로만 채워도 좋습니다.'],
+ ['draw'],
+ ['a','e','글로만 채우기','']]},
+4:{n:'리포트 조합',h:'나에게 맞는 데일리 리포트 조합하기',r:'161~163쪽',w:'데일리 리포트는 하루를 빠짐없이 적는 기록이 아닙니다. 지금 나에게 중요한 부분을 살펴볼 수 있도록 몇 가지 항목을 정해 하루를 남기는 페이지입니다. 어디에, 얼마나 쓸지 먼저 생각한 뒤 나에게 필요한 항목으로 기본 페이지를 만들어보세요.',f:[
+ ['h',1,'어느 정도 분량이 편할까요?','하루에 실제로 쓸 수 있을 것 같은 분량에 표시해보세요.'],
+ ['c','a','편한 분량',['가볍게: 단어나 짧은 문장 하나씩','적당히: 한두 문장씩','넉넉하게: 더 쓰고 싶은 부분에 자유롭게'],''],
+ ['h',2,'어디에 기록해볼까요?','지금 바로 사용할 수 있는 곳에 표시해보세요. 시험 삼아 종이 한 장에 써봐도 좋습니다.'],
+ ['c','b','기록할 곳',['종이 한 장이나 메모지','이미 쓰고 있는 달력·다이어리','줄글 노트·모눈 노트','휴대폰 메모 앱'],'그 밖에'],
+ ['h',3,'지금 나에게 필요한 기록 항목은 무엇인가요?','아래 질문에 모두 답할 필요는 없습니다. 지금 마음이 머무는 질문부터 적어보세요.'],
+ ['a','d','하루 중 좀 더 솔직하게 살펴보고 싶은 부분은 무엇인가요?','예: 일에 집중한 시간, 기분이 달라진 순간'],
+ ['a','e','요즘 부족하다고 느끼거나 조금씩 나아지고 싶은 부분은 무엇인가요?','예: 쉬는 시간, 식사, 운동, 가족과 보내는 시간'],
+ ['a','g','적어두지 않으면 잊힐 것 같아 아쉬운 순간은 무엇인가요?','예: 산책길에 본 풍경, 오늘 배운 한 가지, 친구와 나눈 대화'],
+ ['items']]},
+5:{n:'하루 기록',h:'오늘의 나를 담는 데일리 리포트',r:'209~211쪽',btn:'오늘 하루 기록하기',list:'하루 기록',w:'오늘 하루를 한번 기록해보세요. 아침·낮·저녁 시간대별로 살펴보아도 되고, 하루가 끝난 뒤 한꺼번에 적어도 좋습니다. 마음이 가는 칸만 단어나 한 문장으로 채워보세요. 4장에서 정한 나만의 항목이 있다면 해당 칸에 함께 적어도 좋습니다.',f:[
+ ['t','n','오늘을 한 단어로',''],
+ ['g','아침','오늘의 시작'],
+ ['p','오늘 아침, 몸과 마음은 어떤 상태였나요?'],['t','a','기분',''],['t','b','몸 상태',''],
+ ['a','d','오늘은 무엇을 조금 더 신경 쓰며 보내고 싶나요?','예: 일을 하나씩 끝내기, 점심시간에 쉬기, 가족과 이야기 나누기'],
+ ['g','낮','오늘의 생활'],
+ ['p','오늘 살펴볼 습관이나 일과는 무엇인가요?'],['t','e','살펴볼 것','예: 식사, 산책, 공부, 휴식'],
+ ['a','g','실제로는 어떻게 보냈나요?','했는지 여부뿐 아니라 그때의 상황도 남겨보세요.'],
+ ['g','저녁','네 가지 질문으로 하루 돌아보기'],
+ ['a','l1','Liked · 좋았던 것','오늘 기분이 좋았거나 마음에 남은 순간은 무엇인가요?'],
+ ['a','l2','Lacked · 필요했던 것','오늘 조금 더 필요했거나 아쉬웠던 것은 무엇인가요?'],
+ ['a','l3','Learned · 알게 된 것','오늘 새롭게 알았거나 나에 대해 알아차린 것은 무엇인가요?'],
+ ['a','l4','Longed for · 바라는 것','앞으로 내 하루에 조금 더 있었으면 하는 것은 무엇인가요?'],
+ ['mine']]},
+6:{n:'기록 실험',h:'나에게 필요한 기록 실험실',r:'255~256쪽',btn:'새 기록 실험 시작하기',list:'기록 실험',w:'필요할 때 꺼내 쓰는 기록은 주제도, 방법도 다양할 수 있습니다. 이 페이지에서는 지금 관심이 가는 것 하나를 골라 작게 기록해봅니다. 한번 써본 뒤 편했던 점과 불편했던 점을 살펴보며 나에게 맞게 바꿔보세요.',f:[
+ ['h',1,'이번에는 무엇을 기록해볼까요?','마음이 가는 것에 표시해보세요. 여러 개가 떠오른다면 이번에 먼저 써볼 것 하나를 골라봅니다.'],
+ ['c','a','마음이 가는 것',['하루의 시간과 일과','건강과 생활 리듬','감정과 생각','기억하고 싶은 장면','배우거나 읽은 내용','새롭게 떠오른 아이디어'],''],
+ ['t','n','이번에 남겨볼 것',''],
+ ['h',2,'어떤 방법을 써볼까요?','1번에서 고른 내용을 어떻게 남기고 싶은지 생각해보세요. 아래 예시에서 고르거나 나에게 맞게 바꿔도 좋습니다.'],
+ ['way'],
+ ['t','d','내가 써볼 방법',''],
+ ['a','e','이 방법이 나에게 편할 것 같은 이유가 있나요?',''],
+ ['h',3,'시작하기 쉬운 크기로 줄여볼까요?','기록할 순간을 떠올리며 간단히 적어보세요. 아직 모르겠다면 비워두어도 좋습니다.'],
+ ['t','g','언제 남길까?',''],['t','i','어디에 남길까?',''],['t','j','기록 최소 단위는?',''],
+ ['s','나의 기록 실험',['나는',['p','언제'],'할 때,',['q','무엇'],'에 관한 것을',['o','방식'],'방식으로 남겨본다.'],'예: 산책하다 눈에 띄는 장면이 있을 때, 휴대폰 사진에 한 문장을 붙여 남겨본다.']]}
+};
+const SYM=['할 일','완료한 일','미룬 일','일정','메모','중요한 일'];
+const WAY=[['시간과 일과',['시간 순서대로 적기','하루를 세 단어로 요약하기']],['몸과 습관',['체크하기','그날의 상태를 한 문장으로 적기']],['건강과 생활 리듬',['식사·수면·운동을 체크하기','컨디션 상태를 한 문장으로 적기']],['기억하고 싶은 장면',['사진에 한 문장 붙이기','장면을 간단하게 그리기']],['배운 내용',['알게 된 것 한 가지 쓰기','나의 말로 설명하기']],['아이디어',['떠오를 때 메모하기','생각을 연결해 그리기']]];
+const NUM='①②③④⑤';
+/* ---------- 저장 ---------- */
+const KEY='bjpublic.girok-book.workbook.v1',$=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let seq=0;const newId=()=>'e'+Date.now().toString(36)+(seq++).toString(36);
+const many=k=>k>4;
+/* 글자를 담는 칸 이름 모두 */
+const keys=k=>CH[k].f.flatMap(f=>f[0]==='t'||f[0]==='a'?[f[1]]:f[0]==='s'?f[2].filter(Array.isArray).map(x=>x[0]):f[0]==='c'&&f[4]?[f[1]+'x']:f[0]==='sym'?[0,1,2,3,4,5,6].map(i=>'y'+i).concat('yn'):f[0]==='items'?[1,2,3,4,5].map(i=>'i'+i):[]);
+const picks=k=>CH[k].f.filter(f=>f[0]==='c');
+const blank=()=>({v:1,app:'girok',rec:{1:[{id:newId()}],2:[{id:newId()}],3:[{id:newId()}],4:[{id:newId()}],5:[],6:[]}});
+const num=x=>Number.isFinite(x)?Math.min(1000,Math.max(0,Math.round(x))):0;
+function clean(o){ // 저장 파일이 손상되었거나 다른 형식이어도 안전하게 읽기
+ if(!o||typeof o!=='object'||o.v!==1||o.app!=='girok')return null;const s=blank(),str=x=>typeof x==='string'&&x;
+ for(const k in CH){const l=o.rec?.[k];if(!Array.isArray(l))continue;
+  const a=l.filter(r=>r&&typeof r==='object').map(r=>{const n={id:newId()};
+   if(many(k))n.date=/^\d{4}-\d\d-\d\d$/.test(r.date)?r.date:'';
+   for(const f of keys(k))if(str(r[f]))n[f]=r[f];
+   for(const f of picks(k))if(Array.isArray(r[f[1]])){const v=[...f[3],...(f[4]?['*']:[])].filter(x=>r[f[1]].includes(x));if(v.length)n[f[1]]=v}
+   if(k==='4'&&Array.isArray(r.star)){const v=[1,2,3,4,5].filter(x=>r.star.includes(x));if(v.length)n.star=v}
+   if(k==='5'&&Array.isArray(r.my))n.my=r.my.filter(x=>Array.isArray(x)&&str(x[0])&&str(x[1])).map(x=>[x[0],x[1]]);
+   if(k==='3'&&Array.isArray(r.art))n.art=r.art.filter(x=>x&&typeof x==='object'&&(x.t==='x'?str(x.s):Array.isArray(x.p)&&x.p.length>3)).map(x=>x.t==='x'?{t:'x',x:num(x.x),y:num(x.y),s:x.s.slice(0,40)}:{t:x.t==='r'?'r':'p',p:x.p.slice(0,x.p.length&~1).map(num)});
+   return n});
+  s.rec[k]=many(k)?a:a.length?[a[0]]:s.rec[k]}
+ return s}
+let S=blank(),ok=true;
+function load(){try{const r=localStorage.getItem(KEY);if(r)S=clean(JSON.parse(r))||blank()}catch{ok=false}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));ok=true}catch{ok=false}$('warn').hidden=ok}
+const recs=k=>S.rec[k],g=(r,f)=>(r[f]||'').trim();
+const filled=(k,r)=>keys(k).some(f=>g(r,f))||picks(k).some(f=>r[f[1]]?.length)||!!r.art?.length||!!r.my?.some(x=>x[1].trim());
+const ttl=(k,r)=>g(r,'n')||(k==5?'오늘의 한 단어를 적어보세요':'이번에 남겨볼 것을 적어보세요');
+const day=d=>{if(!d)return'날짜 없음';const[y,m,e]=d.split('-').map(Number);return`${y}년 ${m}월 ${e}일 (${'일월화수목금토'[new Date(y,m-1,e).getDay()]})`};
+const items=()=>{const r=recs(4)[0],s=r.star||[];return[1,2,3,4,5].map(i=>[g(r,'i'+i),s.includes(i)]).filter(x=>x[0]).filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i)};
+/* 받침에 맞는 조사 */
+const jong=w=>{const m=w.replace(/[^가-힣0-9a-zA-Z]+$/,'').slice(-1);return/[가-힣]/.test(m)?(m.charCodeAt(0)-44032)%28>0:/\d/.test(m)?'013678'.includes(m):/[lmnr]/i.test(m)};
+function sentence(f,r){if(!f[2].some(x=>Array.isArray(x)&&g(r,x[0])))return'';let o='';
+ f[2].forEach((x,i)=>{if(Array.isArray(x))o+=' '+(g(r,x[0])||'_____');else if(x==='을/를'){const w=g(r,f[2][i-1][0]);o+=w?(jong(w)?'을':'를'):'을/를'}else o+=(x[0]==='에'?'':' ')+x});return o.trim()}
+/* ---------- 화면 ---------- */
+let tab=1;const opened=new Set();
+function nav(){$('nav').innerHTML=Object.keys(CH).map(k=>{const n=recs(k).filter(r=>filled(k,r)).length;return`<a href="#${k}"${k==tab?' aria-current="page"':''}><b>${k}장</b> ${CH[k].n}<span>${many(k)?n+'건 작성':n?'작성 중':'작성 전'}</span></a>`}).join('')}
+const at=(k,r,f)=>`id="${r.id}-${f}" data-k="${k}" data-r="${r.id}" data-f="${f}"`;
+const inp=(k,r,f,l,c='')=>`<input type="text" ${at(k,r,f)} value="${esc(r[f]||'')}" aria-label="${esc(l)}" autocomplete="off"${c}>`;
+function field(k,r,f){const[t,a,b,c]=f;
+ if(t==='h')return`<div class="hq"><h3><i>${a}</i><span>${b}</span></h3>${c?`<p>${c}</p>`:''}</div>`;
+ if(t==='g')return`<h3 class="part"><b>${a}</b> ${b}</h3>`;
+ if(t==='p')return`<p class="lab">${a}</p>`;
+ if(t==='c'){const v=r[a]||[],long=c.some(x=>x.length>11),id=r.id+'-'+a;return`<fieldset class="cs${long?' long':''}"><legend${f[5]?'':' class="sr"'}>${b}</legend>${c.map((o,i)=>`<label><input type="checkbox" id="${id}-${i}" data-c="${a}" data-k="${k}" data-r="${r.id}" value="${esc(o)}"${v.includes(o)?' checked':''}><span>${o.replace(/^([^:]+:)/,'<b>$1</b>')}</span></label>`).join('')}${f[4]?`<div class="etc"><label><input type="checkbox" id="${id}-e" data-c="${a}" data-k="${k}" data-r="${r.id}" value="*"${v.includes('*')?' checked':''}><span>${f[4]}</span></label>${inp(k,r,a+'x',f[4]+' 직접 쓰기')}</div>`:''}</fieldset>`}
+ if(t==='t')return`<div class="fl one"><label class="lab" for="${r.id}-${a}">${b}${c?`<small>${c}</small>`:''}</label>${`<input type="text" ${at(k,r,a)} value="${esc(r[a]||'')}" autocomplete="off">`}</div>`;
+ if(t==='a')return`<div class="fl"><label class="lab" for="${r.id}-${a}">${b}${c?`<small>${c}</small>`:''}</label><textarea ${at(k,r,a)} rows="3">${esc(r[a]||'')}</textarea></div>`;
+ if(t==='s')return`<div class="box"><h4>${a}</h4><p class="sen">${b.map(x=>Array.isArray(x)?`<textarea ${at(k,r,x[0])} rows="1" aria-label="${x[1]}">${esc(r[x[0]]||'')}</textarea>`:`<span>${x}</span>`).join(' ')}</p>${c?`<p class="eg">${c}</p>`:''}</div>`;
+ if(t==='sym')return`<div class="sym">${SYM.map((s,i)=>`<label>${`<input type="text" ${at(k,r,'y'+i)} value="${esc(r['y'+i]||'')}" maxlength="4" autocomplete="off">`}<span>${s}</span></label>`).join('')}<div>${inp(k,r,'y6','직접 정한 기호',' maxlength="4"')}${inp(k,r,'yn','직접 정한 기호의 뜻')}</div></div><p class="hint">자주 쓰는 기호를 누르면 마지막에 고른 칸에 들어갑니다.</p><div class="keys">${[...'•◦–=×>○△☆★✓!'].map(s=>`<button type="button" data-act="sym" data-s="${s}">${s}</button>`).join('')}</div>`;
+ if(t==='draw')return`<div class="dt" role="group" aria-label="그리기 도구">${[['p','펜'],['l','직선'],['r','네모'],['x','글자'],['e','지우개']].map(([m,n])=>`<button type="button" data-tool="${m}" aria-pressed="${tool===m}">${n}</button>`).join('')}<button type="button" data-act="undo">되돌리기</button><button type="button" data-act="wipe">그림 모두 지우기</button></div><p class="hint">도구를 고르면 그릴 수 있습니다. 고른 도구를 한 번 더 누르면 꺼집니다.</p><svg id="pad" class="pad${tool?' on':''}" viewBox="0 0 1000 1000" role="img" aria-label="기록 페이지 그림">${dots()}<g id="art">${art(r)}</g></svg>`;
+ if(t==='items'){const s=r.star||[];return`<div class="box"><h4>나의 기록 항목 정하기</h4><p>앞의 답을 살펴보고, 하루 기록에 넣고 싶은 내용에 짧은 이름을 붙여보세요. 예를 들어 ‘일에 집중한 시간’은 ‘집중한 시간’, ‘잊고 싶지 않은 장면’은 ‘기억할 장면’이 될 수 있습니다. 다섯 칸을 모두 채우지 않아도 됩니다.</p><div class="its">${[1,2,3,4,5].map(i=>`<div><span>${NUM[i-1]}</span>${inp(k,r,'i'+i,'기록 항목 '+i)}<label><input type="checkbox" id="${r.id}-s${i}" data-star="${i}"${s.includes(i)?' checked':''}><span>동그라미</span></label></div>`).join('')}</div><p>이 중 바쁜 날에도 남기고 싶은 가장 중요한 항목 한두 개에 동그라미 쳐보세요.</p></div><button type="button" class="main go" data-act="go5">이 항목으로 하루 기록하기</button>`}
+ if(t==='mine'){const m=mine(r);return`<h3 class="part"><b>나의 항목</b> 4장에서 정한 기록 항목</h3>${m.length?m.map(([n,v,s],i)=>`<div class="fl"><label class="lab" for="${r.id}-my${i}">${esc(n)}${s?' <em>바쁜 날에도 남길 항목</em>':''}</label><textarea id="${r.id}-my${i}" data-k="5" data-r="${r.id}" data-my="${esc(n)}" rows="2">${esc(v)}</textarea></div>`).join(''):'<p class="none">4장에서 기록 항목을 정하면 여기에 함께 나타납니다. <a href="#4">4장으로 가기</a></p>'}`}
+ if(t==='way')return`<dl class="way">${WAY.map(([n,l])=>`<dt>${n}</dt><dd>${l.map(x=>`<button type="button" data-act="way" data-r="${r.id}" data-s="${x}">${x}</button>`).join('')}</dd>`).join('')}</dl>`;
+ return''}
+const mine=r=>{const o=r.my||[],c=items();return[...c.map(([n,s])=>[n,o.find(x=>x[0]===n)?.[1]||'',s]),...o.filter(x=>x[1].trim()&&!c.some(y=>y[0]===x[0])).map(x=>[x[0],x[1],false])]};
+const act=(a,k,r,t)=>`<button type="button" data-act="${a}" data-k="${k}" data-r="${r.id}">${t}</button>`;
+const form=(k,r)=>CH[k].f.map(f=>field(k,r,f)).join('');
+const rec=(k,r)=>`<details class="rec" id="${r.id}"${opened.has(r.id)?' open':''}><summary><span class="dd">${day(r.date)}</span><span class="t">${esc(ttl(k,r))}</span></summary><div class="body"><div class="fl one"><label class="lab" for="${r.id}-date">날짜</label><input type="date" ${at(k,r,'date')} value="${esc(r.date)}"></div>${form(k,r)}<div class="act">${act('copy',k,r,'기록 복사')}${k==6?act('dup',k,r,'이어서 다시 실험하기'):''}${act('del',k,r,'삭제')}</div></div></details>`;
+const list=k=>[...recs(k)].map((r,i)=>[r,i]).sort((a,b)=>(b[0].date||'').localeCompare(a[0].date||'')||b[1]-a[1]).map(x=>rec(k,x[0])).join('');
+function draw(){const c=CH[tab];lastSym=null;$('main').innerHTML=`<div class="wk"><h2>${c.h}</h2><p class="ref">책 ${c.r}</p><p class="why">${c.w}</p></div>`+(many(tab)?`<button type="button" class="main add" data-act="add">${c.btn}</button><div id="list">${list(tab)}</div>`:`<div class="sheet">${form(tab,recs(tab)[0])}<div class="act end">${act('copy',tab,recs(tab)[0],'이 장 복사')}${act('del',tab,recs(tab)[0],'이 장 비우기')}</div></div>`)+(tab<6?`<p class="next"><a href="#${tab+1}">${tab+1}장 워크시트로</a></p>`:'');nav();$('main').querySelectorAll('.sheet textarea,.rec[open] textarea').forEach(grow)}
+function grow(e){if(CSS.supports('field-sizing','content'))return;e.style.height='auto';e.style.height=e.scrollHeight+2+'px'}
+/* ---------- 그림판: 1000×1000 좌표에 점 간격 50 ---------- */
+let tool='',cur=null,from=null,lastSym=null;
+const dots=()=>{let o='';for(let y=50;y<1000;y+=50)for(let x=50;x<1000;x+=50)o+=`M${x} ${y}h0`;return`<path class="dots" d="${o}"/>`};
+const shape=(x,i)=>x.t==='x'?`<text data-i="${i}" x="${x.x}" y="${x.y}">${esc(x.s)}</text>`:x.t==='r'?`<rect data-i="${i}" x="${Math.min(x.p[0],x.p[2])}" y="${Math.min(x.p[1],x.p[3])}" width="${Math.abs(x.p[2]-x.p[0])}" height="${Math.abs(x.p[3]-x.p[1])}"/>`:`<polyline data-i="${i}" points="${x.p.join(' ')}"/>`;
+const art=r=>(r.art||[]).map(shape).join('');
+const paint=()=>{const r=recs(3)[0];$('art').innerHTML=art(r)+(cur?shape(cur,-1):'')};
+const pos=e=>{const b=$('pad').getBoundingClientRect();return[num((e.clientX-b.left)/b.width*1000),num((e.clientY-b.top)/b.height*1000)]};
+const snap=a=>a.map(v=>Math.round(v/25)*25);
+const hist=[];const keep=()=>{hist.push(JSON.stringify(recs(3)[0].art||[]));if(hist.length>50)hist.shift()};
+function rub(e){const b=$('pad').getBoundingClientRect(),q=b.width/1000,w=12/q,[x,y]=pos(e),r=recs(3)[0];
+ const near=(p,x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,t=Math.max(0,Math.min(1,((x-x1)*dx+(y-y1)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(x-x1-t*dx,y-y1-t*dy)<w};
+ const hit=(o,i)=>{if(o.t==='x'){const c=$('art').querySelector(`text[data-i="${i}"]`).getBBox();return x>c.x-w/2&&x<c.x+c.width+w/2&&y>c.y-w/2&&y<c.y+c.height+w/2}
+  const p=o.t==='r'?[o.p[0],o.p[1],o.p[2],o.p[1],o.p[2],o.p[3],o.p[0],o.p[3],o.p[0],o.p[1]]:o.p;for(let j=0;j+3<p.length;j+=2)if(near(0,p[j],p[j+1],p[j+2],p[j+3]))return true;return false};
+ const n=(r.art||[]).filter((o,i)=>!hit(o,i));if(n.length!==(r.art||[]).length){r.art=n;paint()}}
+$('main').addEventListener('pointerdown',e=>{if(!tool||!e.target.closest('#pad')||e.button)return;e.preventDefault();
+ if(tool==='x'){const[x,y]=pos(e);$('txt-i').value='';$('txt').returnValue='';$('txt').onclose=()=>{const s=$('txt-i').value.trim();if($('txt').returnValue!=='y'||!s)return;keep();(recs(3)[0].art??=[]).push({t:'x',x,y,s});paint();save();nav()};$('txt').showModal();return}
+ $('pad').setPointerCapture(e.pointerId);keep();if(tool==='e'){from=[0,0];rub(e);return}
+ from=pos(e);if(tool!=='p')from=snap(from);cur={t:tool==='r'?'r':'p',p:[...from,...from]};paint()});
+$('main').addEventListener('pointermove',e=>{if(!from)return;if(tool==='e')return rub(e);
+ if(tool==='p'){for(const c of e.getCoalescedEvents?.()||[e]){const[x,y]=pos(c),p=cur.p;if(Math.hypot(x-p.at(-2),y-p.at(-1))>3)p.push(x,y)}}else cur.p=[...from,...snap(pos(e))];paint()});
+const lift=()=>{if(!from)return;const r=recs(3)[0];if(cur){const p=cur.p;if(tool==='p'||p[0]!==p[2]||p[1]!==p[3])(r.art??=[]).push(cur)}cur=from=null;
+ if(JSON.stringify(r.art||[])===hist.at(-1))hist.pop();paint();save();nav()};
+$('main').addEventListener('pointerup',lift);$('main').addEventListener('pointercancel',lift);
+/* ---------- 내보내기: [이름, 답] 줄로 바꾸기 ---------- */
+function rows(k,r){const o=[];let q='';for(const f of CH[k].f){const[t,a,b]=f;
+ if(t==='h'){q=b;continue}
+ if(t==='c'){const v=(r[a]||[]).filter(x=>x!=='*'),x=f[4]&&g(r,a+'x');if(x)v.push(f[4]+': '+x);else if((r[a]||[]).includes('*'))v.push(f[4]);if(v.length)o.push([f[5]?b:q,v.join('\n')])}
+ if((t==='t'||t==='a')&&g(r,a))o.push([b,g(r,a)]);
+ if(t==='s'){const s=sentence(f,r);if(s)o.push([a,s])}
+ if(t==='sym'){const v=SYM.map((s,i)=>g(r,'y'+i)&&g(r,'y'+i)+'  '+s).filter(Boolean);if(g(r,'y6')||g(r,'yn'))v.push([g(r,'y6'),g(r,'yn')].filter(Boolean).join('  '));if(v.length)o.push([q,v.join('\n')])}
+ if(t==='items'){const v=[1,2,3,4,5].filter(i=>g(r,'i'+i)).map(i=>NUM[i-1]+' '+g(r,'i'+i)+((r.star||[]).includes(i)?' (바쁜 날에도 남길 항목)':''));if(v.length)o.push(['나의 기록 항목',v.join('\n')])}
+ if(t==='mine')for(const x of r.my||[])if(x[1].trim())o.push([x[0],x[1].trim()])}
+ return o}
+const out=()=>Object.keys(CH).map(k=>[k,recs(k).filter(r=>filled(k,r)).sort((a,b)=>(a.date||'').localeCompare(b.date||''))]).filter(x=>x[1].length);
+const one=(k,r)=>(many(k)?`### ${day(r.date)}\n\n`:'')+rows(k,r).map(([a,b])=>`**${a}**\n${b}`).join('\n\n')+(r.art?.length?'\n\n(그림은 인쇄하거나 파일로 저장할 때 함께 담깁니다.)':'');
+const head=k=>`## ${k}장. ${CH[k].h}`;
+const text=()=>'# 나에게 맞는 기록을 찾는 웹 워크북\n『일단 하자! 기록』\n\n'+out().map(([k,l])=>head(k)+'\n\n'+l.map(r=>one(k,r)).join('\n\n')).join('\n\n');
+function paper(){$('print').innerHTML='<h1>나에게 맞는 기록을 찾는 워크북</h1><p>『일단 하자! 기록』</p>'+(out().map(([k,l])=>`<h2>${k}장. ${CH[k].h}</h2>`+l.map(r=>(many(k)?`<h3>${day(r.date)}</h3>`:'')+`<table>${rows(k,r).map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</table>`+(r.art?.length?`<h3>내 기록 페이지</h3><svg class="pad" viewBox="0 0 1000 1000">${dots()}${art(r)}</svg>`:'')).join('')).join('')||'<p>아직 작성한 내용이 없습니다.</p>')}
+let tt;function toast(m,undo){const e=$('toast'),b=e.querySelector('button');e.querySelector('span').textContent=m;b.hidden=!undo;b.onclick=undo?()=>{undo();e.hidden=true}:null;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,undo?8000:3000)}
+async function copy(s){try{await navigator.clipboard.writeText(s)}catch{const a=document.createElement('textarea');a.value=s;a.style.position='fixed';document.body.append(a);a.select();const y=document.execCommand('copy');a.remove();if(!y)return toast('복사하지 못했습니다. 파일로 저장해 주세요.')}toast('복사했습니다.')}
+function ask(m,yes,fn){$('dlg-t').textContent=m;$('dlg-y').textContent=yes;$('dlg-y').onclick=()=>{$('dlg').close();fn()};$('dlg').showModal()}
+$('dlg-n').onclick=()=>$('dlg').close();
+/* ---------- 동작 ---------- */
+const find=d=>recs(d.k||tab)?.find(x=>x.id===d.r);
+$('main').addEventListener('input',e=>{const t=e.target,d=t.dataset;
+ if(d.star){const r=recs(4)[0],i=+d.star,s=new Set(r.star);t.checked?s.add(i):s.delete(i);r.star=[...s];save();return}
+ const r=find(d);if(!r)return;
+ if(d.c){const s=new Set(r[d.c]);t.checked?s.add(t.value):s.delete(t.value);if(s.size)r[d.c]=[...s];else delete r[d.c];if(t.value==='*'&&t.checked)$(r.id+'-'+d.c+'x').focus()}
+ else if(d.my!==undefined){r.my??=[];const x=r.my.find(y=>y[0]===d.my);if(x)x[1]=t.value;else r.my.push([d.my,t.value]);r.my=r.my.filter(y=>y[1])}
+ else if(d.f==='date')r.date=t.value;
+ else if(d.f){if(t.value)r[d.f]=t.value;else delete r[d.f];
+  const c=d.f.endsWith('x')&&t.closest('.etc')?.querySelector('[type=checkbox]');if(c&&t.value.trim()&&!c.checked){c.checked=true;(r[c.dataset.c]??=[]).push('*')}}
+ save();if(t.tagName==='TEXTAREA')grow(t);
+ if(many(tab)){const b=$(r.id);b.querySelector('.t').textContent=ttl(tab,r);b.querySelector('.dd').textContent=day(r.date)}nav()});
+$('main').addEventListener('focusin',e=>{if(/^y\d$/.test(e.target.dataset.f||''))lastSym=e.target});
+$('main').addEventListener('toggle',e=>{if(!e.target.classList?.contains('rec'))return;if(e.target.open){opened.add(e.target.id);e.target.querySelectorAll('textarea').forEach(grow)}else opened.delete(e.target.id)},true);
+const relist=(n)=>{save();$('list').innerHTML=list(tab);nav();if(n){$(n.id).scrollIntoView();$(n.id+'-n').focus({preventScroll:true})}};
+function add(){const k=tab;let n=k==5?recs(5).findLast(r=>r.date===today()):recs(6).at(-1);if(!n||k==6&&filled(6,n)){n={id:newId(),date:today()};recs(k).push(n)}opened.add(n.id);relist(n)}
+const put=(id,v)=>{const x=$(id);x.value=v;x.dispatchEvent(new Event('input',{bubbles:true}))};
+$('main').addEventListener('click',e=>{const p=e.target.closest('[data-tool]');
+ if(p){tool=tool===p.dataset.tool?'':p.dataset.tool;$('main').querySelectorAll('[data-tool]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tool===tool));$('pad').classList.toggle('on',!!tool);return}
+ const b=e.target.closest('[data-act]');if(!b)return;const d=b.dataset,a=d.act,k=tab,r=d.r&&find(d);
+ if(a==='add')add();
+ if(a==='go5'){tab=5;history.pushState(null,'','#5');draw();add()}
+ if(a==='sym'){const s=lastSym?.isConnected?lastSym:$('main').querySelector('.sym input');put(s.id,d.s);s.focus()}
+ if(a==='way'){const v=g(r,'d');put(r.id+'-d',!v||v===d.s?d.s:v.split(', ').includes(d.s)?v:v+', '+d.s);toast('‘내가 써볼 방법’에 넣었습니다.')}
+ if(a==='undo'){if(!hist.length)return toast('되돌릴 그림이 없습니다.');recs(3)[0].art=JSON.parse(hist.pop());paint();save();nav()}
+ if(a==='wipe'){if(!recs(3)[0].art?.length)return;keep();recs(3)[0].art=[];paint();save();nav();toast('그림을 지웠습니다.',()=>{recs(3)[0].art=JSON.parse(hist.pop()||'[]');save();draw()})}
+ if(a==='copy')filled(k,r)?copy(head(k)+'\n\n'+one(k,r)):toast('아직 작성한 내용이 없습니다.');
+ if(a==='dup'){const n={...structuredClone(r),id:newId(),date:today()};recs(k).push(n);opened.add(n.id);relist(n);toast('앞의 실험을 옮겨 왔습니다. 맞지 않았던 부분을 바꿔보세요.')}
+ if(a==='del'){const l=recs(k),i=l.indexOf(r);if(!many(k)&&!filled(k,r))return;many(k)?l.splice(i,1):l.splice(i,1,{id:newId()});save();draw();if(!many(k))$('main').scrollIntoView();toast(many(k)?'삭제했습니다.':'이 장을 비웠습니다.',()=>{many(k)?recs(k).splice(i,0,r):S.rec[k]=[r];save();draw()})}});
+$('b-print').onclick=()=>{if(!out().length)return toast('아직 작성한 내용이 없습니다.');paper();print()};
+addEventListener('beforeprint',paper);
+$('b-copy').onclick=()=>out().length?copy(text()):toast('아직 작성한 내용이 없습니다.');
+$('b-save').onclick=()=>{if(!out().length)return toast('아직 작성한 내용이 없습니다.');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='girok-workbook-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('파일로 저장했습니다.')};
+$('b-load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let n=null;try{n=clean(JSON.parse(await f.text()))}catch{}
+ if(!n)return toast('이 워크북에서 저장한 파일이 아닙니다.');const go=()=>{const o=S;S=n;hist.length=0;save();draw();toast('저장한 내용을 불러왔습니다.',()=>{S=o;save();draw()})};
+ out().length?ask('지금 화면에 있는 내용이 불러온 파일의 내용으로 바뀝니다. 계속할까요?','불러오기',go):go()};
+$('b-clear').onclick=()=>out().length?ask('이 브라우저에 저장된 워크북 내용을 모두 지웁니다. 필요하면 먼저 파일로 저장해 주세요.','모두 지우기',()=>{const o=S;S=blank();hist.length=0;save();draw();toast('모두 지웠습니다.',()=>{S=o;save();draw()})}):toast('지울 내용이 없습니다.');
+function route(first){const k=+location.hash.slice(1);tab=CH[k]?k:1;draw();if(!first||location.hash)$('main').scrollIntoView()}
+addEventListener('hashchange',()=>route());
+addEventListener('storage',e=>{if(e.key===KEY||e.key===null){S=blank();load();draw()}});
+load();try{localStorage.setItem(KEY+'.t','1');localStorage.removeItem(KEY+'.t')}catch{ok=false}route(true);$('warn').hidden=ok;
+}
+</script>
+</body>
+</html>
